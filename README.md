@@ -1,3 +1,5 @@
+> **Português do Brasil:** esta árvore inclui uma adaptação PT-BR para OCR em CPU na gestão pública (BBSIA / LIIA-Enap), baseada no [RapidAI/RapidOCR](https://github.com/RapidAI/RapidOCR). Veja **[README_pt-BR.md](./README_pt-BR.md)**. A licença Apache-2.0 e os créditos originais foram preservados.
+
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://github.com/RapidAI/RapidOCR/releases/download/v1.1.0/Logov2_black.png"  width="60%" height="60%">

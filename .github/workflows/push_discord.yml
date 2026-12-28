@@ -2,6 +2,7 @@ name: discord message
 on:
   release:
     types: [published]
+  workflow_dispatch:
 
 jobs:
   notify:
@@ -10,7 +11,20 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Check Discord secret
+        id: discord
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          if [ -z "$DISCORD_WEBHOOK" ]; then
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "Segredo DISCORD_WEBHOOK_URL ausente; notificação ignorada."
+          else
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Prepare Discord message
+        if: steps.discord.outputs.available == 'true'
         id: prepare_message
         run: |
           full_msg="🚀 **New Release!** ${{ github.event.release.name }}
@@ -32,6 +46,7 @@ jobs:
               echo "EOF" >> "$GITHUB_OUTPUT"
 
       - name: Send to Discord
+        if: steps.discord.outputs.available == 'true'
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
           DISCORD_USERNAME: Github Actions

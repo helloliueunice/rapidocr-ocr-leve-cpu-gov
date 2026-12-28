@@ -11,9 +11,24 @@ permissions:
 jobs:
   track:
     runs-on: ubuntu-latest
+    if: ${{ github.repository == 'RapidAI/RapidOCR' }}
     steps:
+      - name: Check star tracker secret
+        id: secrets
+        env:
+          STAR_TRACKER_TOKEN: ${{ secrets.STAR_TRACKER_TOKEN }}
+        run: |
+          if [ -z "$STAR_TRACKER_TOKEN" ]; then
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "Segredo STAR_TRACKER_TOKEN ausente; rastreamento ignorado."
+          else
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        if: steps.secrets.outputs.available == 'true'
       - uses: fbuireu/github-star-tracker@v1
+        if: steps.secrets.outputs.available == 'true'
         with:
           github-token: ${{ secrets.STAR_TRACKER_TOKEN }}
           visibility: 'public' # public | private | all | owned

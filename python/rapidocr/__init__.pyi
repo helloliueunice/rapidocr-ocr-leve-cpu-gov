@@ -10,5 +10,8 @@ from .utils.typings import LangRec as LangRec
 from .utils.typings import ModelType as ModelType
 from .utils.typings import OCRVersion as OCRVersion
 from .utils.vis_res import VisRes as VisRes
+from .ptbr import RapidOCR_PTBR as RapidOCR_PTBR
+from .ptbr import get_ptbr_params as get_ptbr_params
+from .ptbr import resolve_ptbr_lang as resolve_ptbr_lang
 
 __all__: List[str]

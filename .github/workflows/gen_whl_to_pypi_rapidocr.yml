@@ -4,6 +4,7 @@ on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
 
 jobs:
   TestAndPublish:
@@ -39,6 +40,7 @@ jobs:
           pytest tests/test_*.py
 
       - name: Verify release tag
+        if: github.event_name == 'push'
         run: |
           test -n "$GITHUB_REF_NAME"
           git tag --points-at HEAD | grep -Fx "$GITHUB_REF_NAME"
@@ -57,7 +59,20 @@ jobs:
           python -m build --wheel
           mv dist ../
 
+      - name: Check PyPI secret
+        id: pypi
+        env:
+          RAPIDOCR_PYPI: ${{ secrets.RAPIDOCR }}
+        run: |
+          if [ -z "$RAPIDOCR_PYPI" ]; then
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "Segredo RAPIDOCR ausente; publicação no PyPI ignorada."
+          else
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Publish distribution to PyPI
+        if: steps.pypi.outputs.available == 'true'
         uses: pypa/gh-action-pypi-publish@v1.5.0
         with:
           password: ${{ secrets.RAPIDOCR }}

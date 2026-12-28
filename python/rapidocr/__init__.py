@@ -17,6 +17,9 @@ _LAZY_IMPORTS = {
     "LoadImageError": ".utils.load_image",
     "VisRes": ".utils.vis_res",
     "download_models": ".utils.download_models",
+    "RapidOCR_PTBR": ".ptbr",
+    "get_ptbr_params": ".ptbr",
+    "resolve_ptbr_lang": ".ptbr",
 }
 
 
@@ -42,4 +45,7 @@ __all__ = [
     "OCRVersion",
     "VisRes",
     "download_models",
+    "RapidOCR_PTBR",
+    "get_ptbr_params",
+    "resolve_ptbr_lang",
 ]

@@ -117,6 +117,13 @@ model_routes:
       zh-tw: chinese_cht
       ja: japan
       jp: japan
+      # Portuguese aliases keep the original PP-OCRv6 "pt" route intact.
+      pt-br: pt
+      pt_br: pt
+      ptbr: pt
+      portuguese: pt
+      portugues: pt
+      por: pt
 
     det:
       tiny:
@@ -178,6 +185,14 @@ model_routes:
         zh-cn: ch
         ko: korean
         ar: arabic
+        # PT-BR / Portuguese resolve to the Latin PP-OCRv5 recognizer.
+        pt: latin
+        pt-br: latin
+        pt_br: latin
+        ptbr: latin
+        portuguese: latin
+        portugues: latin
+        por: latin
       mobile:
         - lang: ch
           model_key: ch_PP-OCRv5_rec_mobile
@@ -259,6 +274,14 @@ model_routes:
         jp: japan
         ko: korean
         ar: arabic
+        # PT-BR / Portuguese resolve to the Latin PP-OCRv4/v3 recognizer.
+        pt: latin
+        pt-br: latin
+        pt_br: latin
+        ptbr: latin
+        portuguese: latin
+        portugues: latin
+        por: latin
       # model_type -> list of model routes
       mobile:
         - lang: arabic
@@ -1486,7 +1509,7 @@ lang_mapping:
   pt:
     cn: "葡萄牙语"
     en: "Portuguese"
-    aliases: []
+    aliases: ["pt-br", "pt_br", "ptbr", "portuguese", "por"]
   ro:
     cn: "罗马尼亚语"
     en: "Romanian"
