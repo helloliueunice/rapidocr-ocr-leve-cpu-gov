@@ -1,0 +1,55 @@
+name: SyncToGitee
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  repo-sync:
+    runs-on: ubuntu-latest
+    # Forks e clones sem os segredos do upstream não devem falhar o CI.
+    if: ${{ github.repository == 'RapidAI/RapidOCR' }}
+    steps:
+      - name: Check upstream secrets
+        id: secrets
+        env:
+          GITEE_PRIVATE_KEY: ${{ secrets.GITEE_PRIVATE_KEY }}
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+        run: |
+          if [ -z "$GITEE_PRIVATE_KEY" ] || [ -z "$GITEE_TOKEN" ]; then
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "Segredos Gitee ausentes; sincronização ignorada."
+          else
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout source codes
+        if: steps.secrets.outputs.available == 'true'
+        uses: actions/checkout@v4
+
+      - name: Mirror the Github organization repos to Gitee.
+        if: steps.secrets.outputs.available == 'true'
+        uses: Yikun/hub-mirror-action@v1.4
+        with:
+          src: 'github/RapidAI'
+          dst: 'gitee/RapidAI'
+          dst_key: ${{ secrets.GITEE_PRIVATE_KEY }}
+          dst_token:  ${{ secrets.GITEE_TOKEN }}
+          force_update: true
+          # only sync this repo
+          static_list: "RapidOCR"
+          debug: true
+
+      - name: Mirror the Github organization repos to Gitee.
+        if: steps.secrets.outputs.available == 'true'
+        uses: Yikun/hub-mirror-action@v1.4
+        with:
+          src: 'github/RapidAI'
+          dst: 'gitee/openKylin'
+          dst_key: ${{ secrets.GITEE_PRIVATE_KEY }}
+          dst_token:  ${{ secrets.GITEE_TOKEN }}
+          force_update: true
+          # only sync this repo
+          static_list: "RapidOCR"
+          debug: true

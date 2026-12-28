@@ -1,0 +1,33 @@
+name: CI PT-BR CPU
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  testes-ptbr:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e "./python[ptbr]"
+          python -m pip install pytest
+
+      - name: Unit tests (preset, aliases, CLI)
+        run: |
+          cd python
+          pytest tests/test_ptbr_preset.py tests/test_ptbr_cli.py tests/test_model_resolver.py -q
+
+      - name: Smoke tests (charset, OCR CPU, PDF em lote)
+        run: |
+          cd python
+          pytest tests/test_ptbr_ocr_smoke.py -q
